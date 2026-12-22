@@ -1,0 +1,53 @@
+import random 
+
+import customtkinter
+
+#jogo
+naipes = ['copas', 'espadas', 'ouros', 'paus']
+
+figuras = ['valete', 'dama', 'rei', 'as']
+
+numeros = ['2', '3', '4', '5', '6', '7', '8', '9', '10']
+
+def jogo():
+
+    o_naipe = random.choice(naipes)
+
+    a_carta = random.choice(figuras + numeros)
+
+    return a_carta, 'de', o_naipe
+
+
+customtkinter.set_appearance_mode('Dark')
+
+#janela
+janela = customtkinter.CTk()
+janela.title('o jogo da sorte')
+janela.geometry('500x380') 
+
+#componentes
+titulo = customtkinter.CTkLabel(janela,text='escolha sua carta',font=('Arial',20,'bold')) 
+titulo.pack(pady=35)
+
+palpite = customtkinter.CTkLabel(janela,text='Palpite') 
+palpite.pack(pady=10)
+
+palpitetxt = customtkinter.CTkEntry(janela)
+palpitetxt.pack()
+
+respostajogo = customtkinter.CTkLabel(janela, text='')
+respostajogo.pack()
+
+def resultado_jogo():
+    palpite_jogador = palpitetxt.get()
+    resultado = jogo()
+    respostajogo.configure(text=resultado)
+    if palpite_jogador == resultado[0]:
+        respostajogo.configure(text=f'{resultado}\nAcertou')
+    else:
+        respostajogo.configure(text=f'{resultado}\nErrou')
+
+botao = customtkinter.CTkButton(janela,text='Iniciar', command=resultado_jogo)
+botao.pack(pady=10)
+
+janela.mainloop() #precisa do mainloop para a janela funcionar
